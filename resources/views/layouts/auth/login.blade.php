@@ -1,0 +1,41 @@
+@extends('layouts.app')
+
+@section('title', 'Login SIPEGE PNP')
+
+@section('content')
+<div class="row justify-content-center" style="min-height: 75vh; align-items: center;">
+    <div class="col-md-5">
+        <div class="card shadow">
+            <div class="card-body">
+                <h4 class="card-title mb-3">Login</h4>
+                <form method="POST" action="{{ route('login.post') }}">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autofocus>
+                        @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required>
+                        @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember" value="1">
+                        <label class="form-check-label" for="remember">Ingat saya</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+
+                <div class="mt-3 text-center">
+                    Belum punya akun? <a href="{{ route('register') }}">Daftar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
